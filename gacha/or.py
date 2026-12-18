@@ -13,3 +13,9 @@ root.withdraw()
 
 messagebox.showinfo("Official Warning", random.choice(WARNINGS))
 print("WARNING: Acknowledged. Proceed with caution.")
+
+run_clock = messagebox.askyesno("Final Question", "Do you wanna run the clock?")
+if run_clock:
+    print("Clock started. Tick tock.")
+else:
+    print("Clock declined. Time stands still.")
