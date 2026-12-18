@@ -1,86 +1,104 @@
-/* typefont.css — Gacha design system
-   Standard guidelines: mobile-first, 8px spacing scale, CSS custom properties,
-   dark-first palette, system font stack with optional webfont swap. */
+/* typefont.css — Gacha section typography system */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap);
+/* Google Fonts import — modern grotesque + humanist pairing */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap);
 
-:root {
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
-
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-  --text-3xl: 2.5rem;
-
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-
-  --color-bg: #0b0b10;
-  --color-surface: #16161d;
-  --color-text: #e8e8f0;
-  --color-muted: #8a8a9a;
-  --color-accent: #ff3d6e;
-  --color-accent-2: #3d9bff;
-  --color-warn: #ffc857;
-
-  --radius: 12px;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: var(--font-body);
-  font-size: var(--text-base);
+/* Section container — all text rules seat here */
+.gacha-section {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #e8e8e8;
   line-height: 1.6;
-  color: var(--color-text);
-  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, .display {
-  font-family: var(--font-display);
+/* Display / hero text */
+.gacha-section .display {
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
+  font-size: clamp(2rem, 5vw, 4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Headings */
+.gacha-section h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 2rem;
   letter-spacing: -0.02em;
 }
 
-h1 { font-size: var(--text-3xl); }
-h2 { font-size: var(--text-2xl); }
-h3 { font-size: var(--text-xl); }
+.gacha-section h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
 
-.text-muted { color: var(--color-muted); }
-.text-accent { color: var(--color-accent); }
-.text-warn { color: var(--color-warn); }
-
-.btn {
-  font-family: var(--font-display);
+.gacha-section h3 {
   font-weight: 600;
-  padding: var(--space-3) var(--space-6);
-  border: none;
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
-  color: #fff;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: transform 0.15s ease, filter 0.15s ease;
-}
-.btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
-.btn:active { transform: translateY(0); }
-
-.card {
-  background: var(--color-surface);
-  border-radius: var(--radius);
-  padding: var(--space-6);
-  box-shadow: var(--shadow);
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
-@media (max-width: 640px) {
-  :root { --text-3xl: 1.75rem; --text-2xl: 1.35rem; }
+/* Body copy */
+.gacha-section p {
+  font-size: 1rem;
+  max-width: 65ch;
+}
+
+.gacha-section .lede {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #b8b8b8;
+}
+
+/* Mono / data labels */
+.gacha-section .mono {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+/* Buttons & interactive text */
+.gacha-section button,
+.gacha-section .btn {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gacha-section button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Utility text styles */
+.gacha-section .muted { color: #8a8a8a; }
+.gacha-section .accent { color: #7c5cff; }
+.gacha-section .warning { color: #ffb347; }
+.gacha-section .danger { color: #ff4d4f; }
+
+/* React component class conventions
+   - Prefix every class with gacha- to avoid collisions
+   - Use BEM-ish nesting: .gacha-section__element--modifier
+   - Keep one concern per class; compose in JSX
+*/
+.gacha-section__card {
+  background: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.gacha-section__card--highlight {
+  border-color: #7c5cff;
+  box-shadow: 0 0 0 1px #7c5cff;
 }
