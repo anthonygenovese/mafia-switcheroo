@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gacha — mafia-switcheroo</title>
+  <link rel="stylesheet" href="typefont.css">
+  <link rel="stylesheet" href="gacha-layout.css">
+  <style>
+    body {
+      margin: 0;
+      background: #0d0d0d;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18.3.1",
+      "react-dom/client": "https://esm.sh/react-dom@18.3.1/client"
+    }
+  }
+  </script>
+  <script type="module">
+    import React from 'react';
+    import { createRoot } from 'react-dom/client';
+
+    function GachaCard({ title, lede, children, highlight = false, mono = false, onActivate, warning = false }) {
+      const cardClass = ['gacha-section__card', highlight ? 'gacha-section__card--highlight' : ''].filter(Boolean).join(' ');
+      return React.createElement('article', { className: cardClass, role: 'region', 'aria-label': title || 'Gacha card' },
+        title && React.createElement('h2', { className: mono ? 'mono' : '' }, title),
+        lede && React.createElement('p', { className: 'lede' }, lede),
+        React.createElement('div', { className: 'gacha-section__card-body' }, children),
+        onActivate && React.createElement('button', { className: 'btn accent', onClick: onActivate, type: 'button' }, 'Activate')
+      );
+    }
+
+    function GachaDemo() {
+      return React.createElement('div', { className: 'gacha-section' },
+        React.createElement('header', { className: 'gacha-layout__header' },
+          React.createElement('h1', { className: 'display' }, 'Gacha'),
+          React.createElement('p', { className: 'lede' }, 'A section built for chance, warnings, and dead buttons.')
+        ),
+        React.createElement('main', { className: 'gacha-layout' },
+          React.createElement(GachaCard, { title: 'The Pigeon Protocol', lede: 'This is not a drill.', highlight: true },
+            React.createElement('p', null, 'Pigeons have been assigned to monitor your activity. Compliance is optional but encouraged.')
+          ),
+          React.createElement(GachaCard, { title: 'Number Seven', mono: true },
+            React.createElement('p', { className: 'mono' }, 'Assigned value: 7. Do not question it. Do not round it.')
+          ),
+          React.createElement(GachaCard, { title: 'Sububaru Rewards', lede: 'a 75 dollar gift card from Sububaru', onActivate: () => console.log('Activated. Nothing happened.') },
+            React.createElement('p', null, 'Click Activate to receive a prize that does not exist.')
+          ),
+          React.createElement(GachaCard, { title: 'Cold Coffee', warning: true },
+            React.createElement('p', { className: 'warning' }, 'This cannot be undone. The coffee is already cold.')
+          )
+        ),
+        React.createElement('footer', { className: 'gacha-layout__footer' },
+          React.createElement('p', { className: 'muted mono' }, 'gacha demo — built for the mafia-switcheroo repo')
+        )
+      );
+    }
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(React.createElement(GachaDemo));
+  </script>
+</body>
+</html>
