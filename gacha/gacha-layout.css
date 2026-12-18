@@ -1,0 +1,75 @@
+/* gacha-layout.css — page structure for the gacha section */
+
+.gacha-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .gacha-layout {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 3rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gacha-layout {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.gacha-layout__header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.gacha-layout__main {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.gacha-layout__sidebar {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .gacha-layout__main {
+    grid-column: 1 / 3;
+  }
+  .gacha-layout__sidebar {
+    grid-column: 3 / 4;
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+}
+
+.gacha-layout__footer {
+  grid-column: 1 / -1;
+  border-top: 1px solid #2e2e2e;
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Flex utilities for card rows */
+.gacha-layout__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.gacha-layout__row > * {
+  flex: 1 1 280px;
+}
