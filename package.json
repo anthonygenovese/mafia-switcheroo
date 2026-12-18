@@ -1,0 +1,31 @@
+{
+  "name": "mafia-switcheroo",
+  "version": "1.0.0",
+  "description": "The character, the glass, the blur, the weather. A prompt-oriented narrative engine.",
+  "main": "charGlass.ts",
+  "scripts": {
+    "run": "ts-node charGlass.ts",
+    "npc": "ts-node npcGlass.ts",
+    "blur": "ts-node guaassianBlur.ts",
+    "rain": "python rain.py",
+    "build": "tsc",
+    "start": "node dist/charGlass.js"
+  },
+  "keywords": [
+    "mafia-switcheroo",
+    "character-glass",
+    "narrative-engine",
+    "prompt-oriented"
+  ],
+  "author": "anthonygenovese",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0",
+    "@types/node": "^20.10.0"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
