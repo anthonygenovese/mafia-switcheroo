@@ -19,7 +19,7 @@ if run_clock:
     activate_win = tk.Toplevel(root)
     activate_win.title("The Clock")
     activate_win.geometry("300x150")
-    tk.Label(activate_win, text="The clock is ready.", font=("Arial", 12)).pack(pady=20)
+    tk.Label(activate_win, text="a 75 dollar gift card from Subaroo", font=("Arial", 12)).pack(pady=20)
     tk.Button(activate_win, text="Activate", command=lambda: None).pack(pady=10)
     activate_win.mainloop()
 else:
