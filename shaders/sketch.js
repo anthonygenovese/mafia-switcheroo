@@ -1,10 +1,11 @@
 // Mafia Switcheroo — sketch.js
-// p5.js setup. Loads the symmetry shader, feeds it the glass.
+// p5.js setup. Loads the rain/glow shader, feeds it the glass.
 
-let symmetryShader;
+let rainShader;
+let uHiPrec = false; // default: mediump glow path
 
 function preload() {
-  symmetryShader = loadShader('shaders/symmetry.vert', 'shaders/symmetry.frag');
+  rainShader = loadShader('shaders/shader.vert', 'shaders/shader.frag');
 }
 
 function setup() {
@@ -13,13 +14,14 @@ function setup() {
 }
 
 function draw() {
-  symmetryShader.setUniform('u_resolution', [width, height]);
-  symmetryShader.setUniform('u_time', millis() / 1000.0);
-  symmetryShader.setUniform('u_accent', [0.914, 0.271, 0.376]); // #e94560
-  symmetryShader.setUniform('u_primary', [0.102, 0.102, 0.18]); // #1a1a2e
-  symmetryShader.setUniform('u_background', [0.059, 0.059, 0.102]); // #0f0f1a
+  rainShader.setUniform('u_resolution', [width, height]);
+  rainShader.setUniform('u_time', millis() / 1000.0);
+  rainShader.setUniform('u_accent', [0.914, 0.271, 0.376]); // #e94560
+  rainShader.setUniform('u_primary', [0.102, 0.102, 0.18]); // #1a1a2e
+  rainShader.setUniform('u_blur', 12.0); // guaassian blur radius
+  rainShader.setUniform('u_hi_prec', uHiPrec);
 
-  shader(symmetryShader);
+  shader(rainShader);
   rect(0, 0, width, height);
 }
 
