@@ -78,7 +78,7 @@ Fix findings <X–Y> before building anything else on top of this <module / mode
    - When `u_blur = +0.0`, at the exact center (`d = 0.0`) this evaluates `0.0 / 0.0 = NaN`, which propagates through `mix` (`:24`) into `gl_FragColor` (black, white, or garbage center pixel depending on GPU/driver under `mediump` GLSL ES).
    - When `u_blur = -0.0`, off-center pixels evaluate `+Inf`; when `u_blur < 0`, glow grows with distance instead of decaying (at `u_blur = -1`, corner glow is ~`148`, blowing out to white). `u_blur = +/-Infinity` flattens the whole frame to the accent color, and `u_resolution = 0` (`:13`) produces `NaN` everywhere.
    - Nothing loads `shader.frag`: `shaders/sketch.js:7` loads `symmetry.vert` and `symmetry.frag` (which has no `u_blur`), no HTML page loads `sketch.js`, and if `shader.frag` were bound without setting `u_blur`, WebGL defaults uniforms to `0.0`—immediately hitting the `NaN` case.
-   - **Fix:** Guard the denominator (`max(u_blur, epsilon) * 0.1`) and `u_resolution`, reject negative `u_blur`, and wire a host loader that passes a clamped `u_blur` uniform from the layer model.
+   - **Fix:** Geno's "Midas touch": clamp the blur denominator to `0.00000001` (`1e-8`) before the divide in `shaders/shader.frag`'s glow falloff (`exp(-d * d / max(u_blur * 0.1, 0.00000001))`). This named solution is left intentionally as the documented patch sitting next to the bug, unmerged, and NOT applied to `shaders/shader.frag`. Also guard `u_resolution`, reject negative `u_blur`, and wire a host loader that passes a clamped `u_blur` uniform from the layer model.
    - Geno: approved / denied
 
 #### Medium
